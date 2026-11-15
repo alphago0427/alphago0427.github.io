@@ -202,6 +202,48 @@ article.item + article.item { border-top: 1px dashed var(--line); }
 .cheer-msg.err { color: #c0392b; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cheer-msg.err { color: #ff8a80; } }
 :root[data-theme="dark"] .cheer-msg.err { color: #ff8a80; }
+
+/* 미니 퀴즈 */
+.quiz-list { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 18px; }
+.quiz .q { padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.quiz .q.correct { border-color: var(--accent); }
+.quiz .q.wrong { border-color: #c0392b; }
+.q-text { margin: 0 0 10px; font-weight: 500; }
+.opts { display: grid; gap: 6px; }
+.opts label { display: flex; align-items: center; gap: 8px; font-size: .95rem; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+.opts label:hover { background: var(--accent-soft); }
+.opts input { accent-color: var(--accent); }
+.q-fb { margin: 8px 0 0; font-size: .85rem; min-height: 0; }
+.q-fb.ok { color: var(--accent); }
+.q-fb.no { color: #c0392b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-fb.no, :root:not([data-theme="light"]) .quiz .q.wrong { border-color: #ff8a80; } :root:not([data-theme="light"]) .q-fb.no { color: #ff8a80; } }
+:root[data-theme="dark"] .q-fb.no { color: #ff8a80; }
+.quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.quiz-reset { font: inherit; cursor: pointer; background: none; border: 1px solid var(--line); color: var(--muted); padding: 10px 16px; border-radius: 6px; }
+.quiz-reset:hover { border-color: var(--accent); color: var(--ink); }
+.quiz-score { font-weight: 600; font-family: var(--display); }
+
+/* 방명록 */
+.gb-form { display: grid; gap: 12px; margin: 0 0 24px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.gb-field { display: grid; gap: 6px; font-size: .9rem; color: var(--muted); }
+.gb-field input, .gb-field textarea {
+  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 10px 12px; width: 100%; resize: vertical;
+}
+.gb-field input:focus, .gb-field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.gb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.gb-msg { font-size: .85rem; }
+.gb-msg.ok { color: var(--accent); }
+.gb-msg.err { color: #c0392b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gb-msg.err { color: #ff8a80; } }
+:root[data-theme="dark"] .gb-msg.err { color: #ff8a80; }
+.gb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.gb-list li { padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.gb-list .gb-empty { color: var(--muted); font-size: .9rem; text-align: center; }
+.gb-item-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 4px; }
+.gb-item-name { font-weight: 600; }
+.gb-item-time { font-size: .78rem; color: var(--muted); }
+.gb-item-msg { margin: 0; white-space: pre-wrap; }
 </style>
 </head>
 <body>
@@ -217,6 +259,8 @@ article.item + article.item { border-top: 1px dashed var(--line); }
         <li><a href="#letter">자기소개서</a></li>
         <li><a href="#growth">준비 과정</a></li>
         <li><a href="#vision">포부</a></li>
+        <li><a href="#quiz">퀴즈</a></li>
+        <li><a href="#guestbook">방명록</a></li>
       </ul>
     </nav>
   </header>
@@ -358,6 +402,98 @@ article.item + article.item { border-top: 1px dashed var(--line); }
           <p class="what">데이터 기반 의사결정을 팀의 문화로 만드는 리더</p></li>
       </ol>
     </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">나를 맞혀 보세요</h2>
+      <p>자기소개서와 아래 힌트를 바탕으로 ‘이광희’를 얼마나 아는지 맞혀 보는 미니 게임입니다. 6문항, 정답은 바로 확인됩니다.</p>
+      <form id="quiz-form" class="quiz">
+        <ol class="quiz-list">
+          <li class="q" data-answer="b">
+            <p class="q-text">1. 제가 자기소개서에서 ‘고객의 진짜 불편’을 찾은 경험으로 든 프로젝트는?</p>
+            <div class="opts">
+              <label><input type="radio" name="q1" value="a"> 브랜드 노트 앱</label>
+              <label><input type="radio" name="q1" value="b"> ‘구독해부’ 대시보드</label>
+              <label><input type="radio" name="q1" value="c"> 설문 분석 리포트</label>
+            </div>
+            <p class="q-fb" aria-live="polite"></p>
+          </li>
+          <li class="q" data-answer="c">
+            <p class="q-text">2. 제 취미이자, 캠페인 ‘복기’의 밑바탕이 된 것은?</p>
+            <div class="opts">
+              <label><input type="radio" name="q2" value="a"> 등산</label>
+              <label><input type="radio" name="q2" value="b"> 사진</label>
+              <label><input type="radio" name="q2" value="c"> 바둑</label>
+            </div>
+            <p class="q-fb" aria-live="polite"></p>
+          </li>
+          <li class="q" data-answer="a">
+            <p class="q-text">3. 제 바둑 실력은 어느 정도일까요? (힌트: 꽤 셉니다)</p>
+            <div class="opts">
+              <label><input type="radio" name="q3" value="a"> 아마 7단</label>
+              <label><input type="radio" name="q3" value="b"> 아마 3급</label>
+              <label><input type="radio" name="q3" value="c"> 입문 1개월</label>
+            </div>
+            <p class="q-fb" aria-live="polite"></p>
+          </li>
+          <li class="q" data-answer="b">
+            <p class="q-text">4. 제가 가장 좋아하는 팝 가수는?</p>
+            <div class="opts">
+              <label><input type="radio" name="q4" value="a"> 에드 시런</label>
+              <label><input type="radio" name="q4" value="b"> 저스틴 비버</label>
+              <label><input type="radio" name="q4" value="c"> 브루노 마스</label>
+            </div>
+            <p class="q-fb" aria-live="polite"></p>
+          </li>
+          <li class="q" data-answer="c">
+            <p class="q-text">5. 제 MBTI는 무엇일까요? (힌트: 조용한 예술가 유형)</p>
+            <div class="opts">
+              <label><input type="radio" name="q5" value="a"> ENTJ</label>
+              <label><input type="radio" name="q5" value="b"> INTP</label>
+              <label><input type="radio" name="q5" value="c"> ISFP</label>
+            </div>
+            <p class="q-fb" aria-live="polite"></p>
+          </li>
+          <li class="q" data-answer="a">
+            <p class="q-text">6. 저는 3남매 중 몇째일까요?</p>
+            <div class="opts">
+              <label><input type="radio" name="q6" value="a"> 장남(첫째)</label>
+              <label><input type="radio" name="q6" value="b"> 둘째</label>
+              <label><input type="radio" name="q6" value="c"> 막내</label>
+            </div>
+            <p class="q-fb" aria-live="polite"></p>
+          </li>
+        </ol>
+        <div class="quiz-actions">
+          <button type="button" class="cta" id="quiz-submit">채점하기</button>
+          <button type="button" class="quiz-reset" id="quiz-reset">다시 풀기</button>
+          <span class="quiz-score" id="quiz-score" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="guestbook" aria-labelledby="guestbook-h">
+      <h2 id="guestbook-h">방명록</h2>
+      <p>방문해 주셔서 고맙습니다. 짧은 한마디를 남겨 주세요. 남긴 글은 모두에게 보입니다.</p>
+      <form id="gb-form" class="gb-form">
+        <div class="gb-row">
+          <label class="gb-field">
+            <span>이름</span>
+            <input type="text" id="gb-name" maxlength="20" placeholder="이름 또는 닉네임" required>
+          </label>
+        </div>
+        <label class="gb-field">
+          <span>메시지</span>
+          <textarea id="gb-message" maxlength="200" rows="3" placeholder="응원, 피드백, 인사 무엇이든 좋아요 (200자 이내)" required></textarea>
+        </label>
+        <div class="gb-actions">
+          <button type="submit" class="cta" id="gb-submit">남기기</button>
+          <span class="gb-msg" id="gb-msg" aria-live="polite"></span>
+        </div>
+      </form>
+      <ul class="gb-list" id="gb-list" aria-live="polite">
+        <li class="gb-empty">아직 남겨진 글을 불러오는 중…</li>
+      </ul>
+    </section>
   </main>
 
   <footer class="closing">
@@ -494,6 +630,156 @@ article.item + article.item { border-top: 1px dashed var(--line); }
     Object.keys(byItem).forEach(function (k) {
       if (byItem[k].countEl) byItem[k].countEl.textContent = "?";
     });
+  });
+})();
+</script>
+
+<!-- 미니 퀴즈: 자기소개서+개인 힌트로 '이광희' 맞히기 (서버 불필요, 클라이언트 채점) -->
+<script>
+(function () {
+  var form = document.getElementById("quiz-form");
+  if (!form) return;
+  var questions = Array.prototype.slice.call(form.querySelectorAll(".q"));
+  var submitBtn = document.getElementById("quiz-submit");
+  var resetBtn = document.getElementById("quiz-reset");
+  var scoreEl = document.getElementById("quiz-score");
+
+  function grade() {
+    var correct = 0, answered = 0;
+    questions.forEach(function (q) {
+      var want = q.getAttribute("data-answer");
+      var picked = q.querySelector("input:checked");
+      var fb = q.querySelector(".q-fb");
+      q.classList.remove("correct", "wrong");
+      fb.classList.remove("ok", "no");
+      if (!picked) { fb.textContent = "아직 안 골랐어요."; return; }
+      answered++;
+      if (picked.value === want) {
+        correct++;
+        q.classList.add("correct");
+        fb.classList.add("ok");
+        fb.textContent = "정답! 🎯";
+      } else {
+        q.classList.add("wrong");
+        fb.classList.add("no");
+        fb.textContent = "아쉬워요. 자기소개서를 다시 읽어 보세요.";
+      }
+    });
+    var total = questions.length;
+    var msg = correct + " / " + total + " 정답";
+    if (correct === total) msg += " — 저를 완벽하게 아시네요! 🪨";
+    else if (correct >= total - 2) msg += " — 꽤 잘 아시네요!";
+    else if (answered === 0) msg = "먼저 답을 골라 주세요.";
+    else msg += " — 자기소개서에 답이 더 있어요.";
+    scoreEl.textContent = msg;
+  }
+
+  function reset() {
+    form.reset();
+    questions.forEach(function (q) {
+      q.classList.remove("correct", "wrong");
+      var fb = q.querySelector(".q-fb");
+      fb.textContent = ""; fb.classList.remove("ok", "no");
+    });
+    scoreEl.textContent = "";
+  }
+
+  submitBtn.addEventListener("click", grade);
+  resetBtn.addEventListener("click", reset);
+})();
+</script>
+
+<!-- 방명록: Supabase에 글을 한 건씩 저장하고 최신순으로 보여준다 -->
+<script>
+(function () {
+  var SUPABASE_URL = "https://lautndkchydudcozqekm.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_244-2NU0Vl04kAda5MQVwg_OIonDAZd";
+  var REST = SUPABASE_URL + "/rest/v1";
+  var HEADERS = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY };
+
+  var form = document.getElementById("gb-form");
+  if (!form) return;
+  var nameEl = document.getElementById("gb-name");
+  var msgEl = document.getElementById("gb-message");
+  var submitBtn = document.getElementById("gb-submit");
+  var statusEl = document.getElementById("gb-msg");
+  var listEl = document.getElementById("gb-list");
+
+  function setStatus(text, kind) {
+    statusEl.className = "gb-msg " + (kind || "");
+    statusEl.textContent = text;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function formatTime(iso) {
+    try {
+      var d = new Date(iso);
+      var p = function (n) { return (n < 10 ? "0" : "") + n; };
+      return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+    } catch (e) { return ""; }
+  }
+
+  // 최신 글 목록 불러오기 (최근 50개)
+  function loadList() {
+    return fetch(REST + "/guestbook?select=name,message,created_at&order=created_at.desc&limit=50", {
+      headers: HEADERS
+    }).then(function (res) {
+      if (!res.ok) throw new Error("불러오기 실패 (" + res.status + ")");
+      return res.json();
+    }).then(function (rows) {
+      if (!rows || rows.length === 0) {
+        listEl.innerHTML = '<li class="gb-empty">아직 남겨진 글이 없어요. 첫 글을 남겨 주세요!</li>';
+        return;
+      }
+      listEl.innerHTML = rows.map(function (r) {
+        return '<li>' +
+          '<div class="gb-item-head">' +
+            '<span class="gb-item-name">' + escapeHtml(r.name) + '</span>' +
+            '<span class="gb-item-time">' + formatTime(r.created_at) + '</span>' +
+          '</div>' +
+          '<p class="gb-item-msg">' + escapeHtml(r.message) + '</p>' +
+        '</li>';
+      }).join("");
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = nameEl.value.trim();
+    var message = msgEl.value.trim();
+    if (!name || !message) {
+      setStatus("이름과 메시지를 모두 입력해 주세요.", "err");
+      return;
+    }
+    submitBtn.disabled = true;
+    setStatus("남기는 중…", "");
+    fetch(REST + "/guestbook", {
+      method: "POST",
+      headers: Object.assign({ "Content-Type": "application/json", "Prefer": "return=minimal" }, HEADERS),
+      body: JSON.stringify({ name: name, message: message })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("저장 실패 (" + res.status + ")");
+      // 저장 성공이 확인된 뒤에만 목록을 새로 읽고 입력창을 비운다
+      return loadList().then(function () {
+        msgEl.value = "";
+        setStatus("글이 등록되었습니다. 고맙습니다!", "ok");
+      });
+    }).catch(function (err) {
+      // 저장 실패 시 성공 메시지를 띄우지 않는다
+      setStatus("남기지 못했습니다. 잠시 후 다시 시도해 주세요. (" + err.message + ")", "err");
+    }).then(function () {
+      submitBtn.disabled = false;
+    });
+  });
+
+  // 최초 목록 로드 (실패해도 성공으로 표시하지 않음)
+  loadList().catch(function () {
+    listEl.innerHTML = '<li class="gb-empty">방명록을 불러오지 못했어요. 새로고침해 주세요.</li>';
   });
 })();
 </script>
