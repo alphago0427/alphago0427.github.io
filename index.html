@@ -216,6 +216,28 @@ article.item + article.item { border-top: 1px dashed var(--line); }
 .opts label:hover { background: var(--accent-soft); }
 .opts input { accent-color: var(--accent); }
 .q-fb { margin: 8px 0 0; font-size: .85rem; min-height: 0; }
+.q-rate { display: block; margin-top: 2px; color: var(--muted); font-size: .8rem; }
+.quiz-stats { display: inline-block; margin: 0 0 18px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; color: var(--muted); background: var(--surface); }
+.quiz-stats b { color: var(--accent); font-variant-numeric: tabular-nums; }
+/* 자격증 용어 설명 (1차 짝 피드백) */
+.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.term:hover, .term[aria-expanded="true"] { color: var(--accent); }
+.term:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.term-def { display: block; margin: 6px 0 8px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: var(--ink); font-size: .88rem; line-height: 1.6; border-radius: 0 6px 6px 0; }
+.term-def[hidden] { display: none; }
+.term-hint { display: block; color: var(--muted); font-size: .8rem; }
+/* 바둑 복기 그림 (2차 짝 피드백) */
+.go-fig { margin: 4px 0 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.go-fig svg { flex: none; max-width: 100%; height: auto; }
+.go-fig figcaption { flex: 1 1 200px; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+.go-board { fill: #e3c38a; }
+.go-lines line { stroke: #6b4f2a; stroke-width: 1; }
+.go-star { fill: #6b4f2a; }
+.go-b { fill: var(--stone-black, #111); stroke: #000; stroke-width: 1; }
+.go-w { fill: #fafafa; stroke: #555; stroke-width: 1; }
+.go-n { font: 600 10px var(--body); text-anchor: middle; }
+.go-n-b { fill: #fff; } .go-n-w { fill: #111; }
+.go-key { fill: none; stroke: #d6452f; stroke-width: 2.5; }
 .q-fb.ok { color: var(--accent); }
 .q-fb.no { color: #c0392b; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-fb.no, :root:not([data-theme="light"]) .quiz .q.wrong { border-color: #ff8a80; } :root:not([data-theme="light"]) .q-fb.no { color: #ff8a80; } }
@@ -283,7 +305,7 @@ article.item + article.item { border-top: 1px dashed var(--line); }
       <dl class="facts">
         <dt>소속</dt><dd>경영정보학부 1학년</dd>
         <dt>지원</dt><dd>삼성전자 마케팅팀</dd>
-        <dt>자격증</dt><dd>컴퓨터활용능력 1급, Google Analytics(GAIQ)</dd>
+        <dt>자격증</dt><dd><button type="button" class="term" aria-expanded="false" aria-controls="def-itq-1">컴퓨터활용능력 1급</button><span class="term-def" id="def-itq-1" hidden>대한상공회의소가 주관하는 국가기술자격이에요. 엑셀(스프레드시트)과 액세스(데이터베이스)로 자료를 정리하고 분석하는 능력을 평가해요.</span>, <button type="button" class="term" aria-expanded="false" aria-controls="def-ga-1">Google Analytics(GAIQ)</button><span class="term-def" id="def-ga-1" hidden>Google이 운영하는 Google Analytics 공식 인증이에요. 웹사이트·앱 방문자가 어디서 들어와 무엇을 하는지 분석하는 도구를 다룰 줄 안다는 뜻이에요.</span><span class="term-hint">자격증 이름을 누르면 설명이 나와요</span></dd>
         <dt>취미</dt><dd>바둑 (인터넷 대국·대회 참여, 대국 후 복기)</dd>
       </dl>
     </section>
@@ -331,6 +353,7 @@ article.item + article.item { border-top: 1px dashed var(--line); }
       <article class="item" id="q3">
         <div class="meta"><span class="tag">취미·특기</span><span>바둑 / 정보를 정리해 문서로 만들기</span></div>
         <h3>대국이 끝나면 반드시 복기합니다</h3>
+        <figure class="go-fig"><svg viewBox="0 0 212 212" width="212" height="212" role="img" aria-labelledby="go-fig-cap"><rect x="0" y="0" width="212" height="212" rx="8" class="go-board"/><g class="go-lines"><line x1="18" y1="18" x2="18" y2="194"/><line x1="18" y1="18" x2="194" y2="18"/><line x1="40" y1="18" x2="40" y2="194"/><line x1="18" y1="40" x2="194" y2="40"/><line x1="62" y1="18" x2="62" y2="194"/><line x1="18" y1="62" x2="194" y2="62"/><line x1="84" y1="18" x2="84" y2="194"/><line x1="18" y1="84" x2="194" y2="84"/><line x1="106" y1="18" x2="106" y2="194"/><line x1="18" y1="106" x2="194" y2="106"/><line x1="128" y1="18" x2="128" y2="194"/><line x1="18" y1="128" x2="194" y2="128"/><line x1="150" y1="18" x2="150" y2="194"/><line x1="18" y1="150" x2="194" y2="150"/><line x1="172" y1="18" x2="172" y2="194"/><line x1="18" y1="172" x2="194" y2="172"/><line x1="194" y1="18" x2="194" y2="194"/><line x1="18" y1="194" x2="194" y2="194"/></g><circle cx="62" cy="62" r="2.6" class="go-star"/><circle cx="150" cy="62" r="2.6" class="go-star"/><circle cx="106" cy="106" r="2.6" class="go-star"/><circle cx="62" cy="150" r="2.6" class="go-star"/><circle cx="150" cy="150" r="2.6" class="go-star"/><circle cx="62" cy="62" r="9.6" class="go-b"/><text x="62" y="66" class="go-n go-n-b">1</text><circle cx="150" cy="150" r="9.6" class="go-w"/><text x="150" y="154" class="go-n go-n-w">2</text><circle cx="150" cy="62" r="9.6" class="go-b"/><text x="150" y="66" class="go-n go-n-b">3</text><circle cx="62" cy="150" r="9.6" class="go-w"/><text x="62" y="154" class="go-n go-n-w">4</text><circle cx="106" cy="106" r="9.6" class="go-b"/><text x="106" y="110" class="go-n go-n-b">5</text><circle cx="106" cy="106" r="14" class="go-key"/><circle cx="128" cy="84" r="9.6" class="go-w"/><text x="128" y="88" class="go-n go-n-w">6</text><circle cx="84" cy="128" r="9.6" class="go-b"/><text x="84" y="132" class="go-n go-n-b">7</text></svg><figcaption id="go-fig-cap">복기 노트 — 7수까지 둔 판을 되짚으며, 흐름을 바꾼 수(동그라미 친 5)를 찾습니다. 캠페인도 같은 방식으로 돌아봅니다.</figcaption></figure>
         <p>취미는 바둑으로, 휴일마다 인터넷 바둑과 대회에 참여하며 스트레스를 해소합니다. 어떤 수가 흐름을 바꿨는지 되짚는 복기 과정은 마케팅 캠페인의 성공과 실패 요인을 분석하는 밑바탕이 될 것입니다.</p>
         <p>특기는 정보를 정리해 문서로 만드는 일입니다. 학생회에서 행사 결과 보고서를 작성하고 설문지를 직접 설계하며, 흩어진 정보를 한눈에 이해할 수 있게 정리하는 능력을 키웠습니다. 설문 결과를 다음 행사 기획에 반영해 본 경험은 고객 조사와 성과 보고가 중요한 마케팅 실무에 바로 쓰일 역량입니다.</p>
         <div class="cheer" data-item="q3">
@@ -375,13 +398,13 @@ article.item + article.item { border-top: 1px dashed var(--line); }
       <ol class="road">
         <li><i class="stone b" aria-hidden="true"></i>
           <div class="when">1학년<span class="state done">완료</span></div>
-          <p class="what">컴퓨터활용능력 1급, Google Analytics(GAIQ) 취득 · 구독해부 대시보드 기획</p></li>
+          <p class="what"><button type="button" class="term" aria-expanded="false" aria-controls="def-itq-2">컴퓨터활용능력 1급</button><span class="term-def" id="def-itq-2" hidden>대한상공회의소가 주관하는 국가기술자격이에요. 엑셀(스프레드시트)과 액세스(데이터베이스)로 자료를 정리하고 분석하는 능력을 평가해요.</span>, <button type="button" class="term" aria-expanded="false" aria-controls="def-ga-2">Google Analytics(GAIQ)</button><span class="term-def" id="def-ga-2" hidden>Google이 운영하는 Google Analytics 공식 인증이에요. 웹사이트·앱 방문자가 어디서 들어와 무엇을 하는지 분석하는 도구를 다룰 줄 안다는 뜻이에요.</span> 취득 · 구독해부 대시보드 기획</p></li>
         <li><i class="stone w" aria-hidden="true"></i>
           <div class="when">2학년<span class="state plan">계획</span></div>
-          <p class="what">데이터분석 준전문가(ADsP) 취득 · 마케팅 학회에서 기업 사례 분석</p></li>
+          <p class="what"><button type="button" class="term" aria-expanded="false" aria-controls="def-adsp">데이터분석 준전문가(ADsP)</button><span class="term-def" id="def-adsp" hidden>한국데이터산업진흥원이 주관하는 국가공인 자격이에요. 데이터 이해, 분석 기획, 통계 분석의 기초를 평가해요.</span> 취득 · 마케팅 학회에서 기업 사례 분석</p></li>
         <li><i class="stone w" aria-hidden="true"></i>
           <div class="when">3학년<span class="state plan">계획</span></div>
-          <p class="what">SQL개발자(SQLD) 취득 · OPIc AL 등급 · 마케팅 공모전 도전</p></li>
+          <p class="what"><button type="button" class="term" aria-expanded="false" aria-controls="def-sqld">SQL개발자(SQLD)</button><span class="term-def" id="def-sqld" hidden>한국데이터산업진흥원이 주관하는 국가공인 자격이에요. 데이터베이스에서 필요한 데이터를 꺼내는 언어인 SQL을 쓰는 능력을 평가해요.</span> 취득 · <button type="button" class="term" aria-expanded="false" aria-controls="def-opic">OPIc AL</button><span class="term-def" id="def-opic" hidden>1:1 인터뷰 방식의 영어 말하기 시험이에요. AL(Advanced Low)은 OPIc 등급 중 가장 높은 등급이에요.</span> 등급 · 마케팅 공모전 도전</p></li>
         <li><i class="stone w" aria-hidden="true"></i>
           <div class="when">4학년<span class="state plan">계획</span></div>
           <p class="what">마케팅 서포터즈 · 직무 인턴으로 현장 경험</p></li>
@@ -409,6 +432,7 @@ article.item + article.item { border-top: 1px dashed var(--line); }
     <section id="quiz" aria-labelledby="quiz-h">
       <h2 id="quiz-h">나를 맞혀 보세요</h2>
       <p>자기소개서와 아래 힌트를 바탕으로 ‘이광희’를 얼마나 아는지 맞혀 보는 미니 게임입니다. 6문항, 정답은 바로 확인됩니다.</p>
+      <p class="quiz-stats" id="quiz-stats" aria-live="polite">참여 기록을 불러오는 중…</p>
       <form id="quiz-form" class="quiz">
         <ol class="quiz-list">
           <li class="q" data-answer="b">
@@ -696,6 +720,107 @@ article.item + article.item { border-top: 1px dashed var(--line); }
 
   submitBtn.addEventListener("click", grade);
   resetBtn.addEventListener("click", reset);
+})();
+</script>
+
+<!-- 자격증 용어 설명: 이름을 누르면 한 줄 설명이 펼쳐진다 (1차 짝 피드백: 비전공자는 자격증이 무엇인지 모름) -->
+<script>
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".term"), function (btn) {
+    var def = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!def) return;
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      def.hidden = open;
+    });
+  });
+})();
+</script>
+
+<!-- 퀴즈 참여 집계: 6문항을 모두 풀고 채점하면 결과(문항별 정답 여부)를 Supabase에 한 건 저장하고,
+     전체 참여 횟수·평균 점수·문항별 정답률을 보여준다 (3차 짝 피드백: 방문자 관심을 데이터로 확인) -->
+<script>
+(function () {
+  var SUPABASE_URL = "https://lautndkchydudcozqekm.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_244-2NU0Vl04kAda5MQVwg_OIonDAZd";
+  var REST = SUPABASE_URL + "/rest/v1";
+  var HEADERS = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" };
+
+  var form = document.getElementById("quiz-form");
+  var statsEl = document.getElementById("quiz-stats");
+  if (!form || !statsEl) return;
+  var questions = Array.prototype.slice.call(form.querySelectorAll(".q"));
+  var recorded = false; // 한 번 풀이(다시 풀기 전까지)는 한 건만 저장
+
+  function loadStats() {
+    return fetch(REST + "/rpc/quiz_stats", { method: "POST", headers: HEADERS, body: "{}" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("조회 실패 (" + res.status + ")");
+        return res.json();
+      });
+  }
+
+  function showStats(st) {
+    var n = Number(st && st.attempts) || 0;
+    if (n === 0) {
+      statsEl.innerHTML = "아직 참여 기록이 없어요. 첫 번째로 풀어 보세요!";
+      return;
+    }
+    statsEl.innerHTML = "지금까지 <b>" + n + "</b>번 참여 · 평균 <b>" + Number(st.avg).toFixed(1) + "</b> / " + questions.length + "점";
+  }
+
+  function showRates(st) {
+    var rates = (st && st.rates) || [];
+    questions.forEach(function (q, i) {
+      var fb = q.querySelector(".q-fb");
+      var old = q.querySelector(".q-rate");
+      if (old) old.remove();
+      if (rates[i] === undefined || rates[i] === null) return;
+      var span = document.createElement("span");
+      span.className = "q-rate";
+      span.textContent = "방문자 정답률 " + Math.round(Number(rates[i])) + "%";
+      fb.appendChild(span);
+    });
+  }
+
+  function failed() {
+    statsEl.textContent = "참여 기록을 불러오지 못했어요.";
+  }
+
+  loadStats().then(showStats).catch(failed);
+
+  document.getElementById("quiz-submit").addEventListener("click", function () {
+    // 채점(앞 스크립트)이 끝난 뒤 실행된다
+    var answers = "", score = 0, answered = 0;
+    questions.forEach(function (q) {
+      var picked = q.querySelector("input:checked");
+      if (picked) answered++;
+      var ok = picked && picked.value === q.getAttribute("data-answer");
+      answers += ok ? "1" : "0";
+      if (ok) score++;
+    });
+    if (answered < questions.length) return; // 다 풀지 않으면 기록하지 않음
+    var save = recorded
+      ? Promise.resolve()
+      : fetch(REST + "/quiz_attempts", {
+          method: "POST",
+          headers: Object.assign({ "Prefer": "return=minimal" }, HEADERS),
+          body: JSON.stringify({ answers: answers, score: score })
+        }).then(function (res) {
+          if (!res.ok) throw new Error("저장 실패 (" + res.status + ")");
+          recorded = true;
+        });
+    save
+      .then(loadStats)
+      .then(function (st) { showStats(st); showRates(st); })
+      .catch(function () { statsEl.textContent = "참여 기록을 저장하지 못했어요. 채점 결과는 그대로예요."; });
+  });
+
+  document.getElementById("quiz-reset").addEventListener("click", function () {
+    recorded = false;
+    questions.forEach(function (q) { var r = q.querySelector(".q-rate"); if (r) r.remove(); });
+  });
 })();
 </script>
 
