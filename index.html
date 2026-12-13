@@ -6,8 +6,8 @@
 <title>이광희의 자기소개 노트 · 데이터로 고객을 읽는 마케터</title>
 <meta name="description" content="경영정보학부 이광희가 데이터로 고객을 읽는 마케터가 되기 위해 해 온 일과 계획을 모아 둔 자기소개 노트입니다.">
 <meta name="author" content="이광희">
-<meta name="theme-color" content="#f5f6f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14171b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://alphago0427.github.io/">
 
 <!-- 파비콘: 바둑돌 -->
@@ -21,7 +21,12 @@
 <meta property="og:title" content="이광희의 자기소개 노트 · 데이터로 고객을 읽는 마케터">
 <meta property="og:description" content="바둑을 복기하듯 데이터로 고객의 진짜 불편을 찾는 마케터를 준비하는 과정과 계획.">
 <meta property="og:url" content="https://alphago0427.github.io/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://alphago0427.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이광희 — 데이터로 고객의 진짜 불편을 찾는 마케터를 준비합니다">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alphago0427.github.io/og-image.png">
 <meta name="twitter:title" content="이광희의 자기소개 노트 · 데이터로 고객을 읽는 마케터">
 <meta name="twitter:description" content="바둑을 복기하듯 데이터로 고객의 진짜 불편을 찾는 마케터를 준비하는 과정과 계획.">
 
@@ -45,352 +50,322 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout: 한 줄짜리 노트. 좁은 본문 칼럼, 상단 바둑판 격자 히어로, 항목마다 돌(흑=완료, 백=계획)로 상태 표시 */
+/* 디자인: 팀 프로젝트 '구독해부'와 같은 디자인 시스템
+   — 흰 카드, 둥근 모서리, 파란 강조색, 아래 탭 바 + 가운데 둥근 버튼, 토스트·팝업·바텀시트, 라이트/다크 자동 */
 :root {
-  --bg: #f5f6f4;
+  --bg: #f2f4f7;
   --surface: #ffffff;
-  --ink: #1b1f24;
-  --muted: #5b6470;
-  --line: #d9ddd8;
-  --accent: #2f5fa8;
-  --accent-soft: #e4ebf6;
+  --surface-2: #f2f4f7;
+  --ink: #191f28;
+  --ink-2: #4e5968;
+  --muted: #8b95a1;
+  --divider: #eceef2;
+  --accent: #4f5dff;
+  --accent-soft: #eef0ff;
+  --on-accent: #ffffff;
+  --mint: #12b886;
+  --mint-soft: #e6f8f1;
+  --warn: #f04452;
+  --warn-soft: #ffeef0;
   --stone-black: #1b1f24;
   --stone-white: #ffffff;
-  --display: "Hahmlet", "Noto Serif KR", "AppleMyungjo", serif;
-  --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 1px 2px rgba(25, 31, 40, 0.04), 0 4px 16px rgba(25, 31, 40, 0.05);
+  --shadow-up: 0 -1px 0 rgba(25, 31, 40, 0.04), 0 8px 28px rgba(25, 31, 40, 0.12);
+  --body: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #14171b; --surface: #1c2026; --ink: #e9ecef; --muted: #9aa3ad; --line: #2e343c;
-    --accent: #8fb1e8; --accent-soft: #1f2a3b; --stone-black: #050608; --stone-white: #e9ecef;
+  :root {
+    --bg: #101013; --surface: #1c1c21; --surface-2: #2a2a31; --ink: #f2f3f5; --ink-2: #c3c6cd; --muted: #8e919a;
+    --divider: #2a2a31; --accent: #7c86ff; --accent-soft: #252848; --mint: #2dd4a0; --mint-soft: #16332b;
+    --warn: #ff6b76; --warn-soft: #3a1e23; --stone-black: #050608; --stone-white: #e9ecef;
+    --shadow: none; --shadow-up: 0 8px 28px rgba(0, 0, 0, 0.5);
     color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
-  --bg: #14171b; --surface: #1c2026; --ink: #e9ecef; --muted: #9aa3ad; --line: #2e343c;
-  --accent: #8fb1e8; --accent-soft: #1f2a3b; --stone-black: #050608; --stone-white: #e9ecef;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
 body {
-  background: var(--bg); color: var(--ink);
-  font-family: var(--body); font-size: 16px; line-height: 1.75;
-  padding-inline: 20px; word-break: keep-all; overflow-wrap: anywhere;
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 15px; line-height: 1.6; letter-spacing: -0.01em;
+  word-break: keep-all; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 }
 a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.wrap { max-width: 720px; margin: 0 auto; }
+button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.03em; text-wrap: balance; }
+h2 { font-size: 1.3rem; font-weight: 800; }
+h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.45; }
+p { margin: 0; }
 
-.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 6px 12px; border-radius: 4px; z-index: 10; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 60; padding: 6px 12px; border-radius: 8px; background: var(--ink); color: var(--bg); }
 .skip:focus { left: 16px; }
 
-header.top {
-  position: sticky; top: 0; z-index: 5;
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;
-  padding-block: 20px; border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: saturate(140%) blur(8px);
-}
-@supports not (backdrop-filter: blur(1px)) { header.top { background: var(--bg); } }
-.brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
-nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }
-nav a:hover { color: var(--ink); text-decoration: underline; }
-nav a[aria-current="true"] { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; }
+.app { max-width: 480px; margin: 0 auto; padding: 20px 16px calc(112px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
+.view { display: grid; gap: 14px; min-width: 0; }
+.card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; min-width: 0; display: grid; gap: 10px; }
+.card > h2 + p, .sec-sub { color: var(--ink-2); font-size: 0.92rem; }
+.note { font-size: 0.8rem; color: var(--muted); }
 
-/* Hero: 바둑판 격자 */
-.hero { position: relative; padding-block: 56px 48px; }
-.hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .55;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 32px 32px; background-position: center;
-  -webkit-mask-image: radial-gradient(ellipse at 85% 30%, #000 0%, transparent 65%);
-          mask-image: radial-gradient(ellipse at 85% 30%, #000 0%, transparent 65%);
-}
-.eyebrow { font-size: .8rem; letter-spacing: .08em; color: var(--muted); margin: 0 0 12px; }
-h1 {
-  font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 5.5vw, 2.7rem);
-  line-height: 1.3; margin: 0 0 18px; text-wrap: balance; letter-spacing: -.01em;
-}
-h1 em { font-style: normal; color: var(--accent); }
-.lead { font-size: 1.08rem; color: var(--ink); margin: 0 0 8px; max-width: 34em; }
-.note { font-size: .9rem; color: var(--muted); margin: 0 0 24px; }
-.cta {
-  display: inline-block; background: var(--ink); color: var(--bg); text-decoration: none;
-  padding: 10px 18px; border-radius: 6px; font-weight: 500; font-size: .95rem;
-}
-.cta:hover { opacity: .88; }
+/* 버튼 */
+.btn { display: block; width: 100%; padding: 15px 20px; border: none; border-radius: 16px; background: var(--surface-2); color: var(--ink); font-weight: 700; font-size: 1rem; text-align: center; text-decoration: none; transition: transform 0.12s ease; }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.btn:active:not(:disabled), .fab:active, .pill:active:not(:disabled), .chip:active { transform: scale(0.96); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: none; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.85rem; font-weight: 700; transition: transform 0.12s ease; }
+.pill.ghost { background: var(--surface-2); color: var(--ink-2); }
 
-section { padding-block: 44px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
-h2 { font-family: var(--display); font-weight: 700; font-size: 1.5rem; margin: 0 0 16px; text-wrap: balance; }
-h3 { font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1.45; margin: 0 0 10px; text-wrap: balance; }
-p { margin: 0 0 14px; max-width: 65ch; }
+/* 상단 */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.logo { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
+.logo i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--accent); }
+.logo i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #6b7280, #0b0d10 62%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); }
+.notice { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: var(--surface); color: var(--ink-2); font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
+.notice::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+.notice b { color: var(--accent); font-variant-numeric: tabular-nums; }
 
-.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 18px 0 0; font-size: .95rem; }
-.facts dt { color: var(--muted); }
+/* 요약(히어로) 카드 */
+.hero { padding: 22px 20px; gap: 6px; }
+.hero-label { font-size: 0.85rem; font-weight: 600; color: var(--ink-2); }
+.hero h1 { font-size: 1.65rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.04em; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lead { color: var(--ink-2); font-size: 0.95rem; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.badge { padding: 5px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 0.8rem; font-weight: 700; }
+.badge.mint { background: var(--mint-soft); color: var(--mint); }
+.badge b { font-variant-numeric: tabular-nums; }
+
+/* 소개 */
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0; margin: 4px 0 0; font-size: 0.92rem; }
+.facts dt, .facts dd { padding: 10px 0; border-top: 1px solid var(--divider); }
+.facts dt { color: var(--muted); font-weight: 600; padding-right: 16px; }
 .facts dd { margin: 0; min-width: 0; }
+.facts dt:first-of-type, .facts dt:first-of-type + dd { border-top: 0; }
 
-/* 목차 목록 */
-.toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.toc a {
-  display: flex; align-items: baseline; gap: 12px; padding: 12px 14px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
-  color: var(--ink); text-decoration: none;
-}
-.toc a:hover { border-color: var(--accent); }
-.toc .num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .85rem; min-width: 1.4em; }
-.toc .title { flex: 1; min-width: 0; font-weight: 500; }
-.tag {
-  font-size: .75rem; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px;
-  background: var(--accent-soft); color: var(--accent); white-space: nowrap;
-}
+/* 자격증 용어: 누르면 팝업 */
+.term { padding: 1px 8px; border: none; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.9em; line-height: 1.6; }
+.term-def { display: none !important; }
+.term-hint { display: block; margin-top: 4px; color: var(--muted); font-size: 0.78rem; }
 
-article.item { padding-block: 32px 8px; scroll-margin-top: 80px; }
-article.item + article.item { border-top: 1px dashed var(--line); }
-.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: .85rem; color: var(--muted); }
-.key { font-weight: 600; }
-.result { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 14px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: .92rem; }
-.result dt { color: var(--muted); }
+/* 자기소개서: 목차 칩 */
+.toc { list-style: none; margin: 0; padding: 4px 0 2px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.toc::-webkit-scrollbar { display: none; }
+.toc li { flex: none; }
+.toc a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 99px; background: var(--surface); color: var(--ink-2); font-size: 0.82rem; font-weight: 600; text-decoration: none; box-shadow: var(--shadow); }
+.toc a[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
+.toc .num { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--surface-2); color: var(--ink-2); font-size: 0.7rem; font-weight: 800; }
+.toc a[aria-current="true"] .num { background: rgba(255,255,255,.25); color: #fff; }
+.toc .tag { display: none; }
+article.item { scroll-margin-top: 16px; }
+article.item p { color: var(--ink-2); font-size: 0.94rem; line-height: 1.75; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 0.8rem; color: var(--muted); }
+.tag { padding: 3px 9px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.result { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 0.88rem; }
+.result dt { color: var(--muted); font-weight: 600; }
 .result dd { margin: 0; min-width: 0; }
-.back { font-size: .88rem; }
+.back { display: none; }
 
-/* 돌 = 상태 */
-.stone { display: inline-block; width: 14px; height: 14px; border-radius: 50%; flex: none; transform: translateY(2px); }
+/* 응원 버튼 (구독해부의 +1 썼어요 모양) */
+.cheer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--divider); }
+.cheer-btn { padding: 8px 14px; border: none; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.85rem; font-weight: 700; transition: transform 0.12s ease; }
+.cheer-btn:active:not(:disabled) { transform: scale(0.96); }
+.cheer-count { font-size: 0.85rem; color: var(--muted); }
+.cheer-count b { color: var(--accent); font-variant-numeric: tabular-nums; }
+.cheer-msg { display: none; }
+
+/* 돌 = 상태 (준비 과정·포부) */
+.stone { display: inline-block; width: 14px; height: 14px; border-radius: 50%; flex: none; }
 .stone.b { background: radial-gradient(circle at 35% 30%, #5a616b, var(--stone-black) 60%); }
 .stone.w { background: var(--stone-white); border: 1.5px solid var(--muted); }
-/* 고대비 모드: 색이 제거돼도 흑/백 구분이 유지되도록 */
-@media (forced-colors: active) {
-  .stone.b { background: CanvasText; border: 1px solid CanvasText; }
-  .stone.w { background: Canvas; border: 1.5px solid CanvasText; }
-}
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .85rem; color: var(--muted); margin: 0 0 18px; }
+@media (forced-colors: active) { .stone.b { background: CanvasText; } .stone.w { background: Canvas; border: 1.5px solid CanvasText; } }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend .stone { transform: none; }
+.road { list-style: none; margin: 4px 0 0 7px; padding: 0; border-left: 2px solid var(--divider); }
+.road li { position: relative; padding: 0 0 16px 22px; }
+.road li:last-child { padding-bottom: 0; }
+.road li .stone { position: absolute; left: -8px; top: 5px; }
+.road .when { font-weight: 700; font-size: 0.92rem; }
+.road .state { margin-left: 8px; padding: 2px 8px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; vertical-align: 1px; }
+.road .state.done { background: var(--mint-soft); color: var(--mint); }
+.road .state.plan { background: var(--surface-2); color: var(--muted); }
+.road .what { margin-top: 2px; color: var(--ink-2); font-size: 0.9rem; }
 
-.road { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); margin-left: 7px; }
-.road li { position: relative; padding: 0 0 18px 24px; }
-.road li .stone { position: absolute; left: -7.5px; top: 6px; transform: none; }
-.road .when { font-weight: 600; font-size: .92rem; }
-.road .state { font-size: .72rem; font-weight: 500; letter-spacing: .03em; margin-left: 8px; padding: 1px 7px; border-radius: 999px; vertical-align: middle; }
-.road .state.done { background: var(--accent-soft); color: var(--accent); }
-.road .state.plan { border: 1px solid var(--line); color: var(--muted); }
-.road .what { color: var(--muted); font-size: .95rem; margin: 2px 0 0; }
-
-.closing { padding-block: 40px 56px; border-top: 1px solid var(--line); }
-.closing p { color: var(--muted); }
-
-/* 응원 보드: 문항별 응원 버튼 + 누적 횟수 */
-.cheer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 14px; }
-.cheer-btn {
-  font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  padding: 8px 16px; border-radius: 999px; font-size: .92rem; font-weight: 500;
-  transition: border-color .15s, background .15s;
-}
-.cheer-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
-.cheer-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.cheer-btn:disabled { opacity: .55; cursor: default; }
-.cheer-count { font-size: .9rem; color: var(--muted); }
-.cheer-count b { color: var(--accent); font-variant-numeric: tabular-nums; }
-.cheer-total { display: inline-block; margin: 0 0 20px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; color: var(--muted); background: var(--surface); }
-.cheer-total b { color: var(--accent); font-variant-numeric: tabular-nums; font-size: 1.05rem; }
-.cheer-msg { font-size: .85rem; }
-.cheer-msg.ok { color: var(--accent); }
-.cheer-msg.err { color: #c0392b; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cheer-msg.err { color: #ff8a80; } }
-:root[data-theme="dark"] .cheer-msg.err { color: #ff8a80; }
-
-/* 미니 퀴즈 */
-.quiz-list { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 18px; }
-.quiz .q { padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
-.quiz .q.correct { border-color: var(--accent); }
-.quiz .q.wrong { border-color: #c0392b; }
-.q-text { margin: 0 0 10px; font-weight: 500; }
-.opts { display: grid; gap: 6px; }
-.opts label { display: flex; align-items: center; gap: 8px; font-size: .95rem; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
-.opts label:hover { background: var(--accent-soft); }
-.opts input { accent-color: var(--accent); }
-.q-fb { margin: 8px 0 0; font-size: .85rem; min-height: 0; }
-.q-rate { display: block; margin-top: 2px; color: var(--muted); font-size: .8rem; }
-.quiz-stats { display: inline-block; margin: 0 0 18px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; color: var(--muted); background: var(--surface); }
-.quiz-stats b { color: var(--accent); font-variant-numeric: tabular-nums; }
-/* 자격증 용어 설명 (1차 짝 피드백) */
-.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.term:hover, .term[aria-expanded="true"] { color: var(--accent); }
-.term:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-.term-def { display: block; margin: 6px 0 8px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: var(--ink); font-size: .88rem; line-height: 1.6; border-radius: 0 6px 6px 0; }
-.term-def[hidden] { display: none; }
-.term-hint { display: block; color: var(--muted); font-size: .8rem; }
-/* 바둑 복기 그림 (2차 짝 피드백) */
-.go-fig { margin: 4px 0 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+/* 바둑 복기 그림 */
+.go-fig { margin: 2px 0; padding: 12px; border-radius: var(--radius-sm); background: var(--surface-2); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .go-fig svg { flex: none; max-width: 100%; height: auto; }
-.go-fig figcaption { flex: 1 1 200px; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+.go-fig figcaption { flex: 1 1 180px; color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
 .go-board { fill: #e3c38a; }
 .go-lines line { stroke: #6b4f2a; stroke-width: 1; }
 .go-star { fill: #6b4f2a; }
-.go-b { fill: var(--stone-black, #111); stroke: #000; stroke-width: 1; }
+.go-b { fill: #111; stroke: #000; stroke-width: 1; }
 .go-w { fill: #fafafa; stroke: #555; stroke-width: 1; }
 .go-n { font: 600 10px var(--body); text-anchor: middle; }
 .go-n-b { fill: #fff; } .go-n-w { fill: #111; }
 .go-key { fill: none; stroke: #d6452f; stroke-width: 2.5; }
-.q-fb.ok { color: var(--accent); }
-.q-fb.no { color: #c0392b; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-fb.no, :root:not([data-theme="light"]) .quiz .q.wrong { border-color: #ff8a80; } :root:not([data-theme="light"]) .q-fb.no { color: #ff8a80; } }
-:root[data-theme="dark"] .q-fb.no { color: #ff8a80; }
-.quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.quiz-reset { font: inherit; cursor: pointer; background: none; border: 1px solid var(--line); color: var(--muted); padding: 10px 16px; border-radius: 6px; }
-.quiz-reset:hover { border-color: var(--accent); color: var(--ink); }
-.quiz-score { font-weight: 600; font-family: var(--display); }
+
+/* 퀴즈 */
+.quiz-hero .hero-big { font-size: 2.2rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.quiz-stats { color: var(--muted); font-size: 0.88rem; }
+.quiz-stats b { color: var(--ink); }
+.quiz-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.quiz .q { padding: 16px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); border: 2px solid transparent; }
+.quiz .q.correct { border-color: var(--mint); }
+.quiz .q.wrong { border-color: var(--warn); }
+.q-text { margin: 0 0 10px; font-weight: 700; font-size: 0.95rem; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.opts label { position: relative; padding: 8px 13px; border-radius: 99px; background: var(--surface-2); color: var(--ink-2); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.opts input { position: absolute; opacity: 0; pointer-events: none; }
+.opts label:has(input:checked) { background: var(--accent); color: var(--on-accent); }
+.opts label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.q-fb { margin-top: 8px; font-size: 0.82rem; font-weight: 600; }
+.q-fb:empty { display: none; }
+.q-fb.ok { color: var(--mint); }
+.q-fb.no { color: var(--warn); }
+.q-rate { display: block; margin-top: 2px; color: var(--muted); font-weight: 500; font-size: 0.78rem; }
+.quiz-actions { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-top: 14px; }
+.quiz-score { grid-column: 1 / -1; text-align: center; font-weight: 700; color: var(--ink); }
+.quiz-score:empty { display: none; }
 
 /* 방명록 */
-.gb-form { display: grid; gap: 12px; margin: 0 0 24px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
-.gb-field { display: grid; gap: 6px; font-size: .9rem; color: var(--muted); }
-.gb-field input, .gb-field textarea {
-  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
-  border-radius: 6px; padding: 10px 12px; width: 100%; resize: vertical;
-}
-.gb-field input:focus, .gb-field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-.gb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.gb-msg { font-size: .85rem; }
-.gb-msg.ok { color: var(--accent); }
-.gb-msg.err { color: #c0392b; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gb-msg.err { color: #ff8a80; } }
-:root[data-theme="dark"] .gb-msg.err { color: #ff8a80; }
 .gb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.gb-list li { padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
-.gb-list .gb-empty { color: var(--muted); font-size: .9rem; text-align: center; }
-.gb-item-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 4px; }
-.gb-item-name { font-weight: 600; }
-.gb-item-time { font-size: .78rem; color: var(--muted); }
-.gb-item-msg { margin: 0; white-space: pre-wrap; }
+.gb-list li { padding: 14px 16px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.gb-list .gb-empty { color: var(--muted); font-size: 0.88rem; text-align: center; }
+.gb-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 4px; }
+.gb-item-name { font-weight: 700; }
+.gb-item-name::before { content: attr(data-initial); display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-size: 0.8rem; font-weight: 800; vertical-align: -1px; }
+.gb-item-time { font-size: 0.75rem; color: var(--muted); }
+.gb-item-msg { white-space: pre-wrap; color: var(--ink-2); font-size: 0.92rem; }
+.field { display: grid; gap: 6px; min-width: 0; font-size: 0.8rem; font-weight: 600; color: var(--ink-2); }
+.field input, .field textarea { width: 100%; padding: 13px 14px; border: none; border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: 16px; font-weight: 500; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.gb-msg { font-size: 0.85rem; font-weight: 600; }
+.gb-msg:empty { display: none; }
+.gb-msg.ok { color: var(--mint); }
+.gb-msg.err { color: var(--warn); }
+
+.closing { text-align: center; }
+.closing p { color: var(--muted); font-size: 0.88rem; }
+
+/* 아래 탭 바 */
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); pointer-events: none; }
+.tabbar nav { pointer-events: auto; width: 100%; max-width: 448px; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding: 6px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow-up); }
+.tab { display: grid; justify-items: center; gap: 1px; padding: 6px 2px; border: none; border-radius: 14px; background: transparent; color: var(--muted); font-size: 0.7rem; font-weight: 600; }
+.tab svg { width: 22px; height: 22px; }
+.tab[aria-selected="true"] { color: var(--accent); }
+.fab { justify-self: center; display: grid; place-items: center; width: 52px; height: 52px; margin-top: -28px; border: 4px solid var(--bg); border-radius: 50%; background: var(--accent); color: var(--on-accent); box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 40%, transparent); transition: transform 0.12s ease; }
+.fab svg { width: 24px; height: 24px; }
+
+/* 바텀시트 (방명록 쓰기) */
+.backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.4); }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; display: flex; justify-content: center; }
+.sheet-inner { width: 100%; max-width: 500px; max-height: 88vh; overflow-y: auto; display: grid; gap: 14px; padding: 10px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: var(--surface); }
+.grab { justify-self: center; width: 40px; height: 5px; border-radius: 99px; background: var(--divider); }
+.sheet .gb-form { display: grid; gap: 12px; }
+.sheet .btn-row { grid-template-columns: 1fr 2fr; }
+
+/* 팝업 */
+.modal-wrap { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, 0.45); }
+.modal { width: 100%; max-width: 420px; display: grid; gap: 12px; padding: 22px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-up); }
+.modal h2 { font-size: 1.15rem; }
+.modal p { color: var(--ink-2); font-size: 0.93rem; line-height: 1.7; }
+
+/* 토스트 */
+.toast { position: fixed; left: 50%; bottom: calc(108px + env(safe-area-inset-bottom)); z-index: 50; max-width: calc(100% - 32px); padding: 10px 18px; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: 0.85rem; font-weight: 600; text-align: center; transform: translateX(-50%); }
+
+/* 프로젝트 카드 */
+.project h2 { font-size: 1.15rem; line-height: 1.45; }
+.project > p:not(.hero-label):not(.note) { color: var(--ink-2); font-size: 0.92rem; }
+.proj-points { list-style: none; margin: 0; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); display: grid; gap: 6px; font-size: 0.88rem; color: var(--ink-2); }
+.proj-points li { display: grid; grid-template-columns: 4.8em minmax(0, 1fr); gap: 8px; }
+.proj-points b { color: var(--muted); font-weight: 600; }
+.proj-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.proj-stack span { padding: 4px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 0.78rem; font-weight: 700; }
+
+/* PC 화면: 넓게 쓰기 (휴대폰에서는 위의 한 줄 배치 그대로) */
+@media (min-width: 900px) {
+  .app { max-width: 1040px; padding-inline: 32px; gap: 18px; }
+  .view { gap: 18px; }
+  #view-home { grid-template-columns: 1fr 1fr; align-items: start; }
+  #view-home > .hero, #view-home > .closing { grid-column: 1 / -1; }
+  #view-home > .hero { padding: 36px 40px; }
+  .hero h1 { font-size: 2.3rem; }
+  .hero .lead { font-size: 1.05rem; max-width: 40em; }
+  #view-home > #about, #view-home > #project { grid-row: span 1; }
+  #view-letter { max-width: 760px; width: 100%; justify-self: center; }
+  #view-letter .card { padding: 26px 30px; }
+  #view-quiz { grid-template-columns: 1fr; }
+  #view-quiz .quiz-list { grid-template-columns: 1fr 1fr; }
+  #view-quiz .quiz-actions { max-width: 520px; margin-inline: auto; width: 100%; }
+  #view-guestbook .gb-list { grid-template-columns: 1fr 1fr; align-items: start; }
+  .card { padding: 24px; }
+  .tabbar nav { max-width: 520px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet:not([hidden]) .sheet-inner { animation: sheet-up 0.22s ease-out; }
+  .view:not([hidden]) { animation: fade-in 0.18s ease-out; }
+}
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 </style>
+
 </head>
 <body>
 
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<div class="wrap">
+<div class="app">
   <header class="top">
-    <a class="brand" href="#main">이광희</a>
-    <nav aria-label="주요 메뉴">
-      <ul>
-        <li><a href="#about">소개</a></li>
-        <li><a href="#letter">자기소개서</a></li>
-        <li><a href="#growth">준비 과정</a></li>
-        <li><a href="#vision">포부</a></li>
-        <li><a href="#quiz">퀴즈</a></li>
-        <li><a href="#guestbook">방명록</a></li>
-      </ul>
-    </nav>
+    <a class="logo" href="#about" data-go="home"><i aria-hidden="true"></i>이광희</a>
+    <p class="notice" id="cheer-total" aria-live="polite">받은 응원 <b>–</b>회</p>
   </header>
 
-  <main id="main">
-    <div class="hero">
-      <p class="eyebrow">경영정보학부 · 26학번 · 마케팅 직무 지망</p>
-      <h1>데이터로 고객의 <em>진짜 불편</em>을 찾는 마케터를 준비합니다</h1>
-      <p class="lead">경영과 IT를 함께 배우며, 좋은 마케팅은 감이 아니라 고객 행동에 대한 이해에서 나온다는 것을 알게 됐습니다.</p>
-      <p class="note">삼성전자 마케팅팀 지원 자기소개서를 바탕으로 정리한 노트입니다.</p>
-      <p class="cheer-total" id="cheer-total" aria-live="polite">지금까지 받은 응원 <b>–</b>회</p>
-      <a class="cta" href="#letter">자기소개서 먼저 보기</a>
-    </div>
+  <main id="main" tabindex="-1" class="views">
+    <!-- 소개 탭 -->
+    <section class="view" id="view-home" role="tabpanel" aria-labelledby="t-home">
+      <div class="card hero">
+        <p class="hero-label">경영정보학부 · 26학번 · 마케팅 직무 지망</p>
+        <h1>데이터로 고객의 <em>진짜 불편</em>을 찾는 마케터를 준비합니다</h1>
+        <p class="lead">경영과 IT를 함께 배우며, 좋은 마케팅은 감이 아니라 고객 행동에 대한 이해에서 나온다는 것을 알게 됐습니다.</p>
+      </div>
 
-    <section id="about" aria-labelledby="about-h">
-      <h2 id="about-h">소개</h2>
-      <p>국민대학교 경영정보학부 1학년 이광희입니다. 학생회 사무부원으로 대외활동 조사, 견적서 작성, 장소 예약, 복지 물품 관리, 행사 결과 보고서와 설문지 작성을 맡고 있습니다. 어릴 때부터 바둑을 두며 한 판을 끝까지 집중하고, 끝나면 반드시 복기하는 습관을 들였습니다.</p>
+      <section class="card" id="about" aria-labelledby="about-h">
+        <h2 id="about-h">소개</h2>
+        <p>국민대학교 경영정보학부 1학년 이광희입니다. 학생회 사무부원으로 대외활동 조사, 견적서 작성, 장소 예약, 복지 물품 관리, 행사 결과 보고서와 설문지 작성을 맡고 있습니다. 어릴 때부터 바둑을 두며 한 판을 끝까지 집중하고, 끝나면 반드시 복기하는 습관을 들였습니다.</p>
       <dl class="facts">
         <dt>소속</dt><dd>경영정보학부 1학년</dd>
         <dt>지원</dt><dd>삼성전자 마케팅팀</dd>
         <dt>자격증</dt><dd><button type="button" class="term" aria-expanded="false" aria-controls="def-itq-1">컴퓨터활용능력 1급</button><span class="term-def" id="def-itq-1" hidden>대한상공회의소가 주관하는 국가기술자격이에요. 엑셀(스프레드시트)과 액세스(데이터베이스)로 자료를 정리하고 분석하는 능력을 평가해요.</span>, <button type="button" class="term" aria-expanded="false" aria-controls="def-ga-1">Google Analytics(GAIQ)</button><span class="term-def" id="def-ga-1" hidden>Google이 운영하는 Google Analytics 공식 인증이에요. 웹사이트·앱 방문자가 어디서 들어와 무엇을 하는지 분석하는 도구를 다룰 줄 안다는 뜻이에요.</span><span class="term-hint">자격증 이름을 누르면 설명이 나와요</span></dd>
         <dt>취미</dt><dd>바둑 (인터넷 대국·대회 참여, 대국 후 복기)</dd>
       </dl>
-    </section>
+      </section>
 
-    <section id="letter" aria-labelledby="letter-h">
-      <h2 id="letter-h">자기소개서</h2>
-      <ul class="toc">
-        <li><a href="#q1"><span class="num">1</span><span class="title">지원동기</span><span class="tag">구독해부</span></a></li>
-        <li><a href="#q2"><span class="num">2</span><span class="title">장점·단점</span><span class="tag">학생회</span></a></li>
-        <li><a href="#q3"><span class="num">3</span><span class="title">취미·특기</span><span class="tag">바둑 복기</span></a></li>
-        <li><a href="#q4"><span class="num">4</span><span class="title">직무 준비과정 및 역량개발 계획</span><span class="tag">자격증</span></a></li>
-        <li><a href="#q5"><span class="num">5</span><span class="title">계획·포부</span><span class="tag">글로벌</span></a></li>
-      </ul>
-
-      <article class="item" id="q1">
-        <div class="meta"><span class="tag">지원동기</span><span>핵심 경험: 바이브 코딩 챌린지 ‘구독해부’ 대시보드</span></div>
-        <h3>데이터로 고객의 진짜 불편을 찾아내는 마케터가 되고 싶습니다</h3>
-        <p>경영정보학부에서 경영과 IT를 함께 배우며, 좋은 마케팅은 감이 아니라 고객 행동에 대한 이해에서 나온다는 것을 알게 되었습니다. 이를 직접 확인한 경험이 바이브 코딩 챌린지에서 만든 ‘구독해부’ 대시보드입니다.</p>
-        <p>구독 서비스를 여러 개 쓰는 20대가 매달 어디에 얼마가 나가는지 모른다는 문제에서 출발했습니다. 주변 또래에게 ‘구독 중인 서비스와 실제 사용 빈도’를 물어보니, 결제액보다 ‘얼마나 쓰는지 모른다’는 점을 더 답답해했습니다. 그래서 ‘무엇을 보여줄까’보다 ‘사용자가 무엇을 궁금해할까’를 먼저 고민해, 구독 목록을 입력하면 하루 단가와 <span class="key">사용 빈도 대비 비용</span>을 한눈에 보여주도록 핵심 지표를 정했습니다.</p>
-        <dl class="result">
-          <dt>문제</dt><dd>20대가 매달 구독에 얼마를 쓰는지, 얼마나 쓰는지 모른다</dd>
-          <dt>접근</dt><dd>또래 인터뷰로 ‘사용 빈도 대비 비용’을 핵심 지표로 선정</dd>
-          <dt>결과물</dt><dd>구독 목록 입력 → 하루 단가·빈도 대비 비용을 시각화하는 대시보드</dd>
-        </dl>
-        <p>삼성전자는 스마트폰부터 가전까지 고객의 일상 전반을 연결하는 만큼, 고객 데이터에서 인사이트를 찾을 기회가 가장 많은 곳입니다. 고객의 숨은 불편을 데이터로 찾아 메시지로 바꾸는 마케터로서 삼성전자의 브랜드 가치를 높이겠습니다.</p>
-        <div class="cheer" data-item="q1">
-          <button type="button" class="cheer-btn" aria-label="이 항목 응원하기">👏 응원하기</button>
-          <span class="cheer-count" aria-live="polite">응원 <b>–</b>회</span>
+      <section class="card project" id="project" aria-labelledby="project-h">
+        <p class="hero-label">프로젝트</p>
+        <h2 id="project-h">구독해부 — 한 번 쓸 때 얼마인지로 구독을 다시 보는 앱</h2>
+        <p>자기소개서 1번 문항의 그 프로젝트예요. 바이브 코딩 챌린지에서 만든 대시보드를 유레카프로젝트(2인 팀)에서 AWS 위의 실제 서비스로 키웠습니다.</p>
+        <ul class="proj-points">
+          <li><b>문제</b>구독이 여러 개인 20대는 매달 얼마를, 얼마나 쓰는지 모른다</li>
+          <li><b>핵심 지표</b>1번 쓸 때 비용 = 내 몫 월 요금 ÷ 이번 달 쓴 횟수</li>
+          <li><b>주요 기능</b>쓴 날 +1 기록, 다른 사용자 평균과 비교, 결제일 메일 알림, AI 구독 상담</li>
+        </ul>
+        <div class="proj-stack" aria-label="사용한 기술">
+          <span>AWS Amplify</span><span>Lambda</span><span>DynamoDB</span><span>Cognito</span><span>Bedrock</span><span>SES</span>
         </div>
-        <p class="back"><a href="#letter">목록으로 돌아가기</a></p>
-      </article>
+        <a class="btn primary" href="https://main.d19wp913l0xjcc.amplifyapp.com/" target="_blank" rel="noopener">구독해부 열어 보기 ↗</a>
+        <p class="note">새 창으로 열려요. 이메일로 가입하면 직접 써 볼 수 있어요.</p>
+      </section>
 
-      <article class="item" id="q2">
-        <div class="meta"><span class="tag">장점·단점</span><span>목표의식과 끈기 / 일정 관리 보완</span></div>
-        <h3>목표를 정하면 끝까지 몰두합니다</h3>
-        <p>어릴 때부터 바둑을 두며 한 판을 끝까지 집중해서 두는 습관이 생겼습니다. 학생회 사무부원으로 대외활동 조사, 견적서 작성, 장소 예약, 복지 물품 관리처럼 성격이 다른 여러 업무를 맡았지만, 맡은 일은 끝까지 책임지고 완수했습니다.</p>
-        <p>반면 상황에 맞춰 유연하게 일하는 편이라 일정 관리가 부족할 때가 있습니다. 지금은 업무 시작 전에 마감일과 우선순위를 먼저 정리하고, 일정표로 진행 상황을 점검합니다. 큰 틀의 계획은 지키되 세부 실행은 유연하게 조정하는 방식은, 고객 반응에 따라 빠르게 전략을 바꿔야 하는 마케팅 업무에서 강점이 될 것입니다.</p>
-        <div class="cheer" data-item="q2">
-          <button type="button" class="cheer-btn" aria-label="이 항목 응원하기">👏 응원하기</button>
-          <span class="cheer-count" aria-live="polite">응원 <b>–</b>회</span>
-        </div>
-        <p class="back"><a href="#letter">목록으로 돌아가기</a></p>
-      </article>
-
-      <article class="item" id="q3">
-        <div class="meta"><span class="tag">취미·특기</span><span>바둑 / 정보를 정리해 문서로 만들기</span></div>
-        <h3>대국이 끝나면 반드시 복기합니다</h3>
-        <figure class="go-fig"><svg viewBox="0 0 212 212" width="212" height="212" role="img" aria-labelledby="go-fig-cap"><rect x="0" y="0" width="212" height="212" rx="8" class="go-board"/><g class="go-lines"><line x1="18" y1="18" x2="18" y2="194"/><line x1="18" y1="18" x2="194" y2="18"/><line x1="40" y1="18" x2="40" y2="194"/><line x1="18" y1="40" x2="194" y2="40"/><line x1="62" y1="18" x2="62" y2="194"/><line x1="18" y1="62" x2="194" y2="62"/><line x1="84" y1="18" x2="84" y2="194"/><line x1="18" y1="84" x2="194" y2="84"/><line x1="106" y1="18" x2="106" y2="194"/><line x1="18" y1="106" x2="194" y2="106"/><line x1="128" y1="18" x2="128" y2="194"/><line x1="18" y1="128" x2="194" y2="128"/><line x1="150" y1="18" x2="150" y2="194"/><line x1="18" y1="150" x2="194" y2="150"/><line x1="172" y1="18" x2="172" y2="194"/><line x1="18" y1="172" x2="194" y2="172"/><line x1="194" y1="18" x2="194" y2="194"/><line x1="18" y1="194" x2="194" y2="194"/></g><circle cx="62" cy="62" r="2.6" class="go-star"/><circle cx="150" cy="62" r="2.6" class="go-star"/><circle cx="106" cy="106" r="2.6" class="go-star"/><circle cx="62" cy="150" r="2.6" class="go-star"/><circle cx="150" cy="150" r="2.6" class="go-star"/><circle cx="62" cy="62" r="9.6" class="go-b"/><text x="62" y="66" class="go-n go-n-b">1</text><circle cx="150" cy="150" r="9.6" class="go-w"/><text x="150" y="154" class="go-n go-n-w">2</text><circle cx="150" cy="62" r="9.6" class="go-b"/><text x="150" y="66" class="go-n go-n-b">3</text><circle cx="62" cy="150" r="9.6" class="go-w"/><text x="62" y="154" class="go-n go-n-w">4</text><circle cx="106" cy="106" r="9.6" class="go-b"/><text x="106" y="110" class="go-n go-n-b">5</text><circle cx="106" cy="106" r="14" class="go-key"/><circle cx="128" cy="84" r="9.6" class="go-w"/><text x="128" y="88" class="go-n go-n-w">6</text><circle cx="84" cy="128" r="9.6" class="go-b"/><text x="84" y="132" class="go-n go-n-b">7</text></svg><figcaption id="go-fig-cap">복기 노트 — 7수까지 둔 판을 되짚으며, 흐름을 바꾼 수(동그라미 친 5)를 찾습니다. 캠페인도 같은 방식으로 돌아봅니다.</figcaption></figure>
-        <p>취미는 바둑으로, 휴일마다 인터넷 바둑과 대회에 참여하며 스트레스를 해소합니다. 어떤 수가 흐름을 바꿨는지 되짚는 복기 과정은 마케팅 캠페인의 성공과 실패 요인을 분석하는 밑바탕이 될 것입니다.</p>
-        <p>특기는 정보를 정리해 문서로 만드는 일입니다. 학생회에서 행사 결과 보고서를 작성하고 설문지를 직접 설계하며, 흩어진 정보를 한눈에 이해할 수 있게 정리하는 능력을 키웠습니다. 설문 결과를 다음 행사 기획에 반영해 본 경험은 고객 조사와 성과 보고가 중요한 마케팅 실무에 바로 쓰일 역량입니다.</p>
-        <div class="cheer" data-item="q3">
-          <button type="button" class="cheer-btn" aria-label="이 항목 응원하기">👏 응원하기</button>
-          <span class="cheer-count" aria-live="polite">응원 <b>–</b>회</span>
-        </div>
-        <p class="back"><a href="#letter">목록으로 돌아가기</a></p>
-      </article>
-
-      <article class="item" id="q4">
-        <div class="meta"><span class="tag">직무 준비</span><span>입학 첫 학기부터 시작</span></div>
-        <h3>데이터를 읽는 마케터가 되기 위해 준비하고 있습니다</h3>
-        <p>1학년 때 컴퓨터활용능력 1급과 Google Analytics 자격증(GAIQ)을 취득해 데이터 처리와 디지털 마케팅 분석의 기초를 다졌습니다. 이때 익힌 함수와 피벗 테이블 활용 능력을 학생회 보고서 작성과 구독해부 지표 설계에 바로 활용했습니다.</p>
-        <p>남은 재학 기간에도 학년별 목표를 세워 역량을 넓히겠습니다. 학년별 계획은 아래 <a href="#growth">준비 과정</a>에 정리했습니다.</p>
-        <div class="cheer" data-item="q4">
-          <button type="button" class="cheer-btn" aria-label="이 항목 응원하기">👏 응원하기</button>
-          <span class="cheer-count" aria-live="polite">응원 <b>–</b>회</span>
-        </div>
-        <p class="back"><a href="#letter">목록으로 돌아가기</a></p>
-      </article>
-
-      <article class="item" id="q5">
-        <div class="meta"><span class="tag">계획·포부</span><span>입사 1년 차부터 장기 목표까지</span></div>
-        <h3>‘내 생활을 이해하는 브랜드’를 만드는 디지털 마케팅 전문가</h3>
-        <p>입사 후 1년 동안은 삼성전자의 제품 라인업과 브랜드 전략을 깊이 이해하는 데 집중하겠습니다. 갤럭시와 가전이 국가별, 연령대별로 어떤 메시지로 소통하는지 정리한 브랜드 노트를 만들고, 기존 캠페인 성과를 바둑을 복기하듯 분석해 실무 감각을 기르겠습니다.</p>
-        <p>2~3년 차에는 고객이 여러 삼성 기기를 얼마나 연결해 쓰는지 분석해, 함께 쓸수록 생활이 편해진다는 점을 수치로 보여주는 캠페인을 만들고 싶습니다. 단계별 계획은 아래 <a href="#vision">포부</a>에 정리했습니다.</p>
-        <div class="cheer" data-item="q5">
-          <button type="button" class="cheer-btn" aria-label="이 항목 응원하기">👏 응원하기</button>
-          <span class="cheer-count" aria-live="polite">응원 <b>–</b>회</span>
-        </div>
-        <p class="back"><a href="#letter">목록으로 돌아가기</a></p>
-      </article>
-    </section>
-
-    <section id="growth" aria-labelledby="growth-h">
-      <h2 id="growth-h">준비 과정</h2>
-      <p>재학 기간 동안 학년별 목표를 세워 두었습니다.</p>
+      <section class="card" id="growth" aria-labelledby="growth-h">
+        <h2 id="growth-h">준비 과정</h2>
+        <p>재학 기간 동안 학년별 목표를 세워 두었습니다.</p>
       <div class="legend">
         <span><i class="stone b" aria-hidden="true"></i>완료</span>
         <span><i class="stone w" aria-hidden="true"></i>계획</span>
@@ -409,11 +384,11 @@ article.item + article.item { border-top: 1px dashed var(--line); }
           <div class="when">4학년<span class="state plan">계획</span></div>
           <p class="what">마케팅 서포터즈 · 직무 인턴으로 현장 경험</p></li>
       </ol>
-    </section>
+      </section>
 
-    <section id="vision" aria-labelledby="vision-h">
-      <h2 id="vision-h">포부</h2>
-      <ol class="road">
+      <section class="card" id="vision" aria-labelledby="vision-h">
+        <h2 id="vision-h">포부</h2>
+        <ol class="road">
         <li><i class="stone w" aria-hidden="true"></i>
           <div class="when">입사 1년 차<span class="state plan">계획</span></div>
           <p class="what">제품 라인업과 브랜드 전략 학습 · 국가별·연령대별 브랜드 노트 작성 · 빅데이터분석기사, Google Ads 인증</p></li>
@@ -427,12 +402,91 @@ article.item + article.item { border-top: 1px dashed var(--line); }
           <div class="when">장기<span class="state plan">계획</span></div>
           <p class="what">데이터 기반 의사결정을 팀의 문화로 만드는 리더</p></li>
       </ol>
+      </section>
+
+      <div class="card closing"><p>한 판을 마칠 때마다 복기하듯, 이 노트도 계획을 하나씩 이룰 때마다 흰 돌을 검은 돌로 바꿔 가겠습니다.</p></div>
     </section>
 
-    <section id="quiz" aria-labelledby="quiz-h">
-      <h2 id="quiz-h">나를 맞혀 보세요</h2>
-      <p>자기소개서와 아래 힌트를 바탕으로 ‘이광희’를 얼마나 아는지 맞혀 보는 미니 게임입니다. 6문항, 정답은 바로 확인됩니다.</p>
-      <p class="quiz-stats" id="quiz-stats" aria-live="polite">참여 기록을 불러오는 중…</p>
+    <!-- 자기소개서 탭 -->
+    <section class="view" id="view-letter" role="tabpanel" aria-labelledby="t-letter" hidden>
+      <div id="letter">
+        <h2 id="letter-h">자기소개서</h2>
+        <p class="sec-sub">삼성전자 마케팅팀 지원 자기소개서예요. 문항을 눌러 바로 이동하고, 마음에 드는 답에는 응원을 눌러 주세요.</p>
+      </div>
+      <nav aria-label="자기소개서 문항"><ul class="toc">
+        <li><a href="#q1"><span class="num">1</span><span class="title">지원동기</span><span class="tag">구독해부</span></a></li>
+        <li><a href="#q2"><span class="num">2</span><span class="title">장점·단점</span><span class="tag">학생회</span></a></li>
+        <li><a href="#q3"><span class="num">3</span><span class="title">취미·특기</span><span class="tag">바둑 복기</span></a></li>
+        <li><a href="#q4"><span class="num">4</span><span class="title">직무 준비과정 및 역량개발 계획</span><span class="tag">자격증</span></a></li>
+        <li><a href="#q5"><span class="num">5</span><span class="title">계획·포부</span><span class="tag">글로벌</span></a></li>
+      </ul></nav>
+            <article class="card item" id="q1">
+        <div class="meta"><span class="tag">지원동기</span><span>핵심 경험: 바이브 코딩 챌린지 ‘구독해부’ 대시보드</span></div>
+        <h3>데이터로 고객의 진짜 불편을 찾아내는 마케터가 되고 싶습니다</h3>
+        <p>경영정보학부에서 경영과 IT를 함께 배우며, 좋은 마케팅은 감이 아니라 고객 행동에 대한 이해에서 나온다는 것을 알게 되었습니다. 이를 직접 확인한 경험이 바이브 코딩 챌린지에서 만든 ‘구독해부’ 대시보드입니다.</p>
+        <p>구독 서비스를 여러 개 쓰는 20대가 매달 어디에 얼마가 나가는지 모른다는 문제에서 출발했습니다. 주변 또래에게 ‘구독 중인 서비스와 실제 사용 빈도’를 물어보니, 결제액보다 ‘얼마나 쓰는지 모른다’는 점을 더 답답해했습니다. 그래서 ‘무엇을 보여줄까’보다 ‘사용자가 무엇을 궁금해할까’를 먼저 고민해, 구독 목록을 입력하면 하루 단가와 <span class="key">사용 빈도 대비 비용</span>을 한눈에 보여주도록 핵심 지표를 정했습니다.</p>
+        <dl class="result">
+          <dt>문제</dt><dd>20대가 매달 구독에 얼마를 쓰는지, 얼마나 쓰는지 모른다</dd>
+          <dt>접근</dt><dd>또래 인터뷰로 ‘사용 빈도 대비 비용’을 핵심 지표로 선정</dd>
+          <dt>결과물</dt><dd>구독 목록 입력 → 하루 단가·빈도 대비 비용을 시각화하는 대시보드</dd>
+        </dl>
+        <p>삼성전자는 스마트폰부터 가전까지 고객의 일상 전반을 연결하는 만큼, 고객 데이터에서 인사이트를 찾을 기회가 가장 많은 곳입니다. 고객의 숨은 불편을 데이터로 찾아 메시지로 바꾸는 마케터로서 삼성전자의 브랜드 가치를 높이겠습니다.</p>
+        <div class="cheer" data-item="q1">
+          <button type="button" class="cheer-btn" aria-label="이 항목 응원하기">👏 응원하기</button>
+          <span class="cheer-count" aria-live="polite">응원 <b>–</b>회</span>
+        </div>
+      </article>
+      <article class="card item" id="q2">
+        <div class="meta"><span class="tag">장점·단점</span><span>목표의식과 끈기 / 일정 관리 보완</span></div>
+        <h3>목표를 정하면 끝까지 몰두합니다</h3>
+        <p>어릴 때부터 바둑을 두며 한 판을 끝까지 집중해서 두는 습관이 생겼습니다. 학생회 사무부원으로 대외활동 조사, 견적서 작성, 장소 예약, 복지 물품 관리처럼 성격이 다른 여러 업무를 맡았지만, 맡은 일은 끝까지 책임지고 완수했습니다.</p>
+        <p>반면 상황에 맞춰 유연하게 일하는 편이라 일정 관리가 부족할 때가 있습니다. 지금은 업무 시작 전에 마감일과 우선순위를 먼저 정리하고, 일정표로 진행 상황을 점검합니다. 큰 틀의 계획은 지키되 세부 실행은 유연하게 조정하는 방식은, 고객 반응에 따라 빠르게 전략을 바꿔야 하는 마케팅 업무에서 강점이 될 것입니다.</p>
+        <div class="cheer" data-item="q2">
+          <button type="button" class="cheer-btn" aria-label="이 항목 응원하기">👏 응원하기</button>
+          <span class="cheer-count" aria-live="polite">응원 <b>–</b>회</span>
+        </div>
+      </article>
+      <article class="card item" id="q3">
+        <div class="meta"><span class="tag">취미·특기</span><span>바둑 / 정보를 정리해 문서로 만들기</span></div>
+        <h3>대국이 끝나면 반드시 복기합니다</h3>
+        <figure class="go-fig"><svg viewBox="0 0 212 212" width="212" height="212" role="img" aria-labelledby="go-fig-cap"><rect x="0" y="0" width="212" height="212" rx="8" class="go-board"/><g class="go-lines"><line x1="18" y1="18" x2="18" y2="194"/><line x1="18" y1="18" x2="194" y2="18"/><line x1="40" y1="18" x2="40" y2="194"/><line x1="18" y1="40" x2="194" y2="40"/><line x1="62" y1="18" x2="62" y2="194"/><line x1="18" y1="62" x2="194" y2="62"/><line x1="84" y1="18" x2="84" y2="194"/><line x1="18" y1="84" x2="194" y2="84"/><line x1="106" y1="18" x2="106" y2="194"/><line x1="18" y1="106" x2="194" y2="106"/><line x1="128" y1="18" x2="128" y2="194"/><line x1="18" y1="128" x2="194" y2="128"/><line x1="150" y1="18" x2="150" y2="194"/><line x1="18" y1="150" x2="194" y2="150"/><line x1="172" y1="18" x2="172" y2="194"/><line x1="18" y1="172" x2="194" y2="172"/><line x1="194" y1="18" x2="194" y2="194"/><line x1="18" y1="194" x2="194" y2="194"/></g><circle cx="62" cy="62" r="2.6" class="go-star"/><circle cx="150" cy="62" r="2.6" class="go-star"/><circle cx="106" cy="106" r="2.6" class="go-star"/><circle cx="62" cy="150" r="2.6" class="go-star"/><circle cx="150" cy="150" r="2.6" class="go-star"/><circle cx="62" cy="62" r="9.6" class="go-b"/><text x="62" y="66" class="go-n go-n-b">1</text><circle cx="150" cy="150" r="9.6" class="go-w"/><text x="150" y="154" class="go-n go-n-w">2</text><circle cx="150" cy="62" r="9.6" class="go-b"/><text x="150" y="66" class="go-n go-n-b">3</text><circle cx="62" cy="150" r="9.6" class="go-w"/><text x="62" y="154" class="go-n go-n-w">4</text><circle cx="106" cy="106" r="9.6" class="go-b"/><text x="106" y="110" class="go-n go-n-b">5</text><circle cx="106" cy="106" r="14" class="go-key"/><circle cx="128" cy="84" r="9.6" class="go-w"/><text x="128" y="88" class="go-n go-n-w">6</text><circle cx="84" cy="128" r="9.6" class="go-b"/><text x="84" y="132" class="go-n go-n-b">7</text></svg><figcaption id="go-fig-cap">복기 노트 — 7수까지 둔 판을 되짚으며, 흐름을 바꾼 수(동그라미 친 5)를 찾습니다. 캠페인도 같은 방식으로 돌아봅니다.</figcaption></figure>
+        <p>취미는 바둑으로, 휴일마다 인터넷 바둑과 대회에 참여하며 스트레스를 해소합니다. 어떤 수가 흐름을 바꿨는지 되짚는 복기 과정은 마케팅 캠페인의 성공과 실패 요인을 분석하는 밑바탕이 될 것입니다.</p>
+        <p>특기는 정보를 정리해 문서로 만드는 일입니다. 학생회에서 행사 결과 보고서를 작성하고 설문지를 직접 설계하며, 흩어진 정보를 한눈에 이해할 수 있게 정리하는 능력을 키웠습니다. 설문 결과를 다음 행사 기획에 반영해 본 경험은 고객 조사와 성과 보고가 중요한 마케팅 실무에 바로 쓰일 역량입니다.</p>
+        <div class="cheer" data-item="q3">
+          <button type="button" class="cheer-btn" aria-label="이 항목 응원하기">👏 응원하기</button>
+          <span class="cheer-count" aria-live="polite">응원 <b>–</b>회</span>
+        </div>
+      </article>
+      <article class="card item" id="q4">
+        <div class="meta"><span class="tag">직무 준비</span><span>입학 첫 학기부터 시작</span></div>
+        <h3>데이터를 읽는 마케터가 되기 위해 준비하고 있습니다</h3>
+        <p>1학년 때 컴퓨터활용능력 1급과 Google Analytics 자격증(GAIQ)을 취득해 데이터 처리와 디지털 마케팅 분석의 기초를 다졌습니다. 이때 익힌 함수와 피벗 테이블 활용 능력을 학생회 보고서 작성과 구독해부 지표 설계에 바로 활용했습니다.</p>
+        <p>남은 재학 기간에도 학년별 목표를 세워 역량을 넓히겠습니다. 학년별 계획은 아래 <a href="#growth">준비 과정</a>에 정리했습니다.</p>
+        <div class="cheer" data-item="q4">
+          <button type="button" class="cheer-btn" aria-label="이 항목 응원하기">👏 응원하기</button>
+          <span class="cheer-count" aria-live="polite">응원 <b>–</b>회</span>
+        </div>
+      </article>
+      <article class="card item" id="q5">
+        <div class="meta"><span class="tag">계획·포부</span><span>입사 1년 차부터 장기 목표까지</span></div>
+        <h3>‘내 생활을 이해하는 브랜드’를 만드는 디지털 마케팅 전문가</h3>
+        <p>입사 후 1년 동안은 삼성전자의 제품 라인업과 브랜드 전략을 깊이 이해하는 데 집중하겠습니다. 갤럭시와 가전이 국가별, 연령대별로 어떤 메시지로 소통하는지 정리한 브랜드 노트를 만들고, 기존 캠페인 성과를 바둑을 복기하듯 분석해 실무 감각을 기르겠습니다.</p>
+        <p>2~3년 차에는 고객이 여러 삼성 기기를 얼마나 연결해 쓰는지 분석해, 함께 쓸수록 생활이 편해진다는 점을 수치로 보여주는 캠페인을 만들고 싶습니다. 단계별 계획은 아래 <a href="#vision">포부</a>에 정리했습니다.</p>
+        <div class="cheer" data-item="q5">
+          <button type="button" class="cheer-btn" aria-label="이 항목 응원하기">👏 응원하기</button>
+          <span class="cheer-count" aria-live="polite">응원 <b>–</b>회</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 퀴즈 탭 -->
+    <section class="view" id="view-quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+      <div class="card hero quiz-hero" id="quiz">
+        <p class="hero-label">나를 맞혀 보세요</p>
+        <p class="hero-big" id="quiz-big">6문항</p>
+        <p class="quiz-stats" id="quiz-stats" aria-live="polite">참여 기록을 불러오는 중…</p>
+        <p class="lead">자기소개서와 아래 힌트를 바탕으로 ‘이광희’를 얼마나 아는지 맞혀 보는 미니 게임입니다. 6문항, 정답은 바로 확인됩니다.</p>
+      </div>
       <form id="quiz-form" class="quiz">
         <ol class="quiz-list">
           <li class="q" data-answer="b">
@@ -491,77 +545,160 @@ article.item + article.item { border-top: 1px dashed var(--line); }
           </li>
         </ol>
         <div class="quiz-actions">
-          <button type="button" class="cta" id="quiz-submit">채점하기</button>
-          <button type="button" class="quiz-reset" id="quiz-reset">다시 풀기</button>
+          <button type="button" class="btn primary" id="quiz-submit">채점하기</button>
+          <button type="button" class="btn" id="quiz-reset">다시 풀기</button>
           <span class="quiz-score" id="quiz-score" aria-live="polite"></span>
         </div>
       </form>
     </section>
 
-    <section id="guestbook" aria-labelledby="guestbook-h">
-      <h2 id="guestbook-h">방명록</h2>
-      <p>방문해 주셔서 고맙습니다. 짧은 한마디를 남겨 주세요. 남긴 글은 모두에게 보입니다.</p>
-      <form id="gb-form" class="gb-form">
-        <div class="gb-row">
-          <label class="gb-field">
-            <span>이름</span>
-            <input type="text" id="gb-name" maxlength="20" placeholder="이름 또는 닉네임" required>
-          </label>
-        </div>
-        <label class="gb-field">
-          <span>메시지</span>
-          <textarea id="gb-message" maxlength="200" rows="3" placeholder="응원, 피드백, 인사 무엇이든 좋아요 (200자 이내)" required></textarea>
-        </label>
-        <div class="gb-actions">
-          <button type="submit" class="cta" id="gb-submit">남기기</button>
-          <span class="gb-msg" id="gb-msg" aria-live="polite"></span>
-        </div>
-      </form>
+    <!-- 방명록 탭 -->
+    <section class="view" id="view-guestbook" role="tabpanel" aria-labelledby="t-guestbook" hidden>
+      <div class="card" id="guestbook">
+        <h2 id="guestbook-h">방명록</h2>
+        <p>방문해 주셔서 고맙습니다. 짧은 한마디를 남겨 주세요. 남긴 글은 모두에게 보입니다.</p>
+        <button type="button" class="btn primary" data-open-sheet>한마디 남기기</button>
+      </div>
       <ul class="gb-list" id="gb-list" aria-live="polite">
         <li class="gb-empty">아직 남겨진 글을 불러오는 중…</li>
       </ul>
     </section>
   </main>
-
-  <footer class="closing">
-    <p>한 판을 마칠 때마다 복기하듯, 이 노트도 계획을 하나씩 이룰 때마다 흰 돌을 검은 돌로 바꿔 가겠습니다.</p>
-    <a href="#main">맨 위로</a>
-  </footer>
 </div>
 
-<script>
-// 스크롤에 따라 현재 보고 있는 섹션을 상단 메뉴에 표시
-(function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
-  var map = {};
-  links.forEach(function (a) {
-    var id = a.getAttribute('href').slice(1);
-    var sec = document.getElementById(id);
-    if (sec) map[id] = a;
-  });
-  var sections = Object.keys(map).map(function (id) { return document.getElementById(id); });
-  if (!('IntersectionObserver' in window) || sections.length === 0) return;
+<div class="tabbar">
+  <nav role="tablist" aria-label="화면">
+    <button class="tab" role="tab" id="t-home" aria-selected="true" aria-controls="view-home" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg>소개</button>
+    <button class="tab" role="tab" id="t-letter" aria-selected="false" aria-controls="view-letter" data-go="letter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg>자기소개서</button>
+    <button class="tab" role="tab" id="t-quiz" aria-selected="false" aria-controls="view-quiz" data-go="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.9" r=".4" fill="currentColor"/></svg>퀴즈</button>
+    <button class="tab" role="tab" id="t-guestbook" aria-selected="false" aria-controls="view-guestbook" data-go="guestbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/></svg>방명록</button>
+  </nav>
+</div>
 
-  function setCurrent(id) {
-    links.forEach(function (a) {
-      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
+<!-- 방명록 쓰기 바텀시트 -->
+<div class="backdrop" id="backdrop" hidden></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-inner">
+    <div class="grab" aria-hidden="true"></div>
+    <h2 id="sheet-title">방명록에 한마디</h2>
+    <p class="note">남긴 글은 모두에게 보여요. 응원, 피드백, 인사 무엇이든 좋아요.</p>
+    <form id="gb-form" class="gb-form" autocomplete="off">
+      <label class="field">이름<input type="text" id="gb-name" maxlength="20" placeholder="이름 또는 닉네임" required></label>
+      <label class="field">메시지<textarea id="gb-message" maxlength="200" rows="4" placeholder="200자 이내" required></textarea></label>
+      <span class="gb-msg" id="gb-msg" aria-live="polite"></span>
+      <div class="btn-row">
+        <button type="button" class="btn" data-close-sheet>닫기</button>
+        <button type="submit" class="btn primary" id="gb-submit">남기기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<!-- 화면 구성: 아래 탭 바로 화면 전환, 팝업, 토스트, 방명록 쓰기 바텀시트 (구독해부와 같은 조작 방식) -->
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var TABS = ["home", "letter", "quiz", "guestbook"];
+  // 예전 주소(#about, #q1 …)로 들어와도 맞는 탭을 연다
+  var HASH_TAB = { about: "home", project: "home", growth: "home", vision: "home", main: "home", letter: "letter", q1: "letter", q2: "letter", q3: "letter", q4: "letter", q5: "letter", quiz: "quiz", guestbook: "guestbook" };
+  function setTab(t, target) {
+    TABS.forEach(function (k) {
+      $("t-" + k).setAttribute("aria-selected", String(k === t));
+      $("view-" + k).hidden = k !== t;
+    });
+    var el = target && document.getElementById(target);
+    if (el && !(t === "home" && target === "about") && target !== "letter") el.scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
+    if (t === "letter") markToc(target);
+  }
+  function go(hash, push) {
+    var id = String(hash || "").replace(/^#/, "");
+    var t = HASH_TAB[id] || (TABS.indexOf(id) >= 0 ? id : "home");
+    setTab(t, id);
+    if (push) history.replaceState(null, "", "#" + (id || "about"));
+  }
+  function markToc(id) {
+    Array.prototype.forEach.call(document.querySelectorAll(".toc a"), function (a) {
+      if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
     });
   }
-
-  var visible = {};
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
-    // 화면에 보이는 섹션 중 문서 순서상 가장 위의 것을 현재로 표시
-    for (var i = 0; i < sections.length; i++) {
-      if (visible[sections[i].id]) { setCurrent(sections[i].id); return; }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]");
+    if (b) {
+      e.preventDefault();
+      var t = b.getAttribute("data-go");
+      go(t === "home" ? "about" : t, true);
+      return;
     }
-  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    var a = e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute("href").length > 1 && !a.classList.contains("skip")) {
+      e.preventDefault();
+      go(a.getAttribute("href"), true);
+    }
+  });
+  window.addEventListener("hashchange", function () { go(location.hash); });
 
-  sections.forEach(function (s) { observer.observe(s); });
+  // 자기소개서: 화면에 보이는 문항을 목차 칩에 표시
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) markToc(en.target.id); });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("article.item"), function (a) { io.observe(a); });
+  }
+
+  // 토스트
+  var timer;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(timer);
+    timer = setTimeout(function () { t.hidden = true; }, 2400);
+  }
+  // 팝업
+  function closeModal() { var m = $("modal"); if (m) m.remove(); }
+  function openModal(title, text) {
+    closeModal();
+    var wrap = document.createElement("div");
+    wrap.className = "modal-wrap";
+    wrap.id = "modal";
+    wrap.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-h"><h2 id="modal-h"></h2><p></p><button type="button" class="btn primary">확인</button></div>';
+    wrap.querySelector("h2").textContent = title;
+    wrap.querySelector("p").textContent = text;
+    wrap.addEventListener("click", function (e) { if (e.target === wrap || e.target.tagName === "BUTTON") closeModal(); });
+    wrap.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+    document.body.appendChild(wrap);
+    wrap.querySelector("button").focus();
+  }
+  // 자격증 이름을 누르면 설명 팝업 (1차 짝 피드백: 비전공자는 자격증이 무엇인지 모름)
+  Array.prototype.forEach.call(document.querySelectorAll(".term"), function (btn) {
+    var def = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!def) return;
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.removeAttribute("aria-expanded");
+    btn.addEventListener("click", function () { openModal(btn.textContent, def.textContent); });
+  });
+  // 방명록 쓰기 바텀시트
+  function openSheet() {
+    $("backdrop").hidden = false;
+    $("sheet").hidden = false;
+    setTimeout(function () { $("gb-name").focus(); }, 50);
+  }
+  function closeSheet() {
+    $("backdrop").hidden = true;
+    $("sheet").hidden = true;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open-sheet]"), function (b) { b.addEventListener("click", openSheet); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-close-sheet]"), function (b) { b.addEventListener("click", closeSheet); });
+  $("backdrop").addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
+
+  window.ui = { toast: toast, openModal: openModal, closeModal: closeModal, setTab: setTab, go: go, openSheet: openSheet, closeSheet: closeSheet };
+  go(location.hash);
 })();
 </script>
-
 <!-- 응원 보드: Supabase REST에 응원을 한 건씩 저장하고 항목별 누적 횟수를 보여준다 -->
 <script>
 (function () {
@@ -595,6 +732,7 @@ article.item + article.item { border-top: 1px dashed var(--line); }
     }
     el.className = "cheer-msg " + (kind || "");
     el.textContent = text;
+    if (kind && window.ui) window.ui.toast(text);
   }
 
   // 1) 페이지 열릴 때 항목별 누적 횟수 조회 (집계 함수 호출)
@@ -667,7 +805,6 @@ article.item + article.item { border-top: 1px dashed var(--line); }
   });
 })();
 </script>
-
 <!-- 미니 퀴즈: 자기소개서+개인 힌트로 '이광희' 맞히기 (서버 불필요, 클라이언트 채점) -->
 <script>
 (function () {
@@ -706,6 +843,7 @@ article.item + article.item { border-top: 1px dashed var(--line); }
     else if (answered === 0) msg = "먼저 답을 골라 주세요.";
     else msg += " — 자기소개서에 답이 더 있어요.";
     scoreEl.textContent = msg;
+    if (window.ui) window.ui.toast(msg);
   }
 
   function reset() {
@@ -722,7 +860,6 @@ article.item + article.item { border-top: 1px dashed var(--line); }
   resetBtn.addEventListener("click", reset);
 })();
 </script>
-
 <!-- 자격증 용어 설명: 이름을 누르면 한 줄 설명이 펼쳐진다 (1차 짝 피드백: 비전공자는 자격증이 무엇인지 모름) -->
 <script>
 (function () {
@@ -737,7 +874,6 @@ article.item + article.item { border-top: 1px dashed var(--line); }
   });
 })();
 </script>
-
 <!-- 퀴즈 참여 집계: 6문항을 모두 풀고 채점하면 결과(문항별 정답 여부)를 Supabase에 한 건 저장하고,
      전체 참여 횟수·평균 점수·문항별 정답률을 보여준다 (3차 짝 피드백: 방문자 관심을 데이터로 확인) -->
 <script>
@@ -765,9 +901,15 @@ article.item + article.item { border-top: 1px dashed var(--line); }
     var n = Number(st && st.attempts) || 0;
     if (n === 0) {
       statsEl.innerHTML = "아직 참여 기록이 없어요. 첫 번째로 풀어 보세요!";
+      var bq0 = document.querySelector("#badge-quiz b");
+      if (bq0) bq0.textContent = "0";
       return;
     }
-    statsEl.innerHTML = "지금까지 <b>" + n + "</b>번 참여 · 평균 <b>" + Number(st.avg).toFixed(1) + "</b> / " + questions.length + "점";
+    statsEl.innerHTML = "지금까지 <b>" + n + "</b>번 참여 · 6문항";
+    var big = document.getElementById("quiz-big");
+    if (big) big.textContent = "평균 " + Number(st.avg).toFixed(1) + " / " + questions.length + "점";
+    var bq = document.querySelector("#badge-quiz b");
+    if (bq) bq.textContent = String(n);
   }
 
   function showRates(st) {
@@ -823,7 +965,6 @@ article.item + article.item { border-top: 1px dashed var(--line); }
   });
 })();
 </script>
-
 <!-- 방명록: Supabase에 글을 한 건씩 저장하고 최신순으로 보여준다 -->
 <script>
 (function () {
@@ -867,6 +1008,8 @@ article.item + article.item { border-top: 1px dashed var(--line); }
       if (!res.ok) throw new Error("불러오기 실패 (" + res.status + ")");
       return res.json();
     }).then(function (rows) {
+      var bg = document.querySelector("#badge-gb b");
+      if (bg) bg.textContent = String((rows || []).length) + ((rows || []).length >= 50 ? "+" : "");
       if (!rows || rows.length === 0) {
         listEl.innerHTML = '<li class="gb-empty">아직 남겨진 글이 없어요. 첫 글을 남겨 주세요!</li>';
         return;
@@ -874,7 +1017,7 @@ article.item + article.item { border-top: 1px dashed var(--line); }
       listEl.innerHTML = rows.map(function (r) {
         return '<li>' +
           '<div class="gb-item-head">' +
-            '<span class="gb-item-name">' + escapeHtml(r.name) + '</span>' +
+            '<span class="gb-item-name" data-initial="' + escapeHtml(Array.from(String(r.name || "?"))[0] || "?") + '">' + escapeHtml(r.name) + '</span>' +
             '<span class="gb-item-time">' + formatTime(r.created_at) + '</span>' +
           '</div>' +
           '<p class="gb-item-msg">' + escapeHtml(r.message) + '</p>' +
@@ -902,7 +1045,12 @@ article.item + article.item { border-top: 1px dashed var(--line); }
       // 저장 성공이 확인된 뒤에만 목록을 새로 읽고 입력창을 비운다
       return loadList().then(function () {
         msgEl.value = "";
-        setStatus("글이 등록되었습니다. 고맙습니다!", "ok");
+        setStatus("", "");
+        if (window.ui) {
+          window.ui.closeSheet();
+          window.ui.go("guestbook", true);
+          window.ui.toast("글이 등록되었습니다. 고맙습니다!");
+        }
       });
     }).catch(function (err) {
       // 저장 실패 시 성공 메시지를 띄우지 않는다
